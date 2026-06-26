@@ -1,0 +1,34 @@
+<%- include("partials/navbar") %>
+
+<h1 style="text-align:center; margin-top:30px;">
+My Orders
+</h1>
+
+<div style="padding:30px;">
+
+<% if(orders.length===0){ %>
+
+<h2>No orders yet.</h2>
+
+<% } %>
+
+<% orders.forEach((order,index)=>{ %>
+
+<div style="
+border:1px solid #ddd;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+">
+
+<h3>Order #<%= index+1 %></h3>
+
+<p>Total Items: <%= order.length %></p>
+
+</div>
+
+<% }) %>
+
+</div>
+
+<%- include("partials/footer") %>

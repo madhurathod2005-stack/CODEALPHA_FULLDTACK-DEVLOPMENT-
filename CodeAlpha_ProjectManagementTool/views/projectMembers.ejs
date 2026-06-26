@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Project Members</title>
+</head>
+
+<body>
+
+<h1>Project Members</h1>
+
+<h2><%= project.name %></h2>
+
+<form action="/project/members/<%= project.id %>" method="POST">
+
+<select name="member">
+
+<% users.forEach(user => { %>
+
+<option value="<%= user.name %>">
+<%= user.name %>
+</option>
+
+<% }) %>
+
+</select>
+
+<button type="submit">
+
+Add Member
+
+</button>
+
+</form>
+
+<hr>
+
+<h3>Current Members</h3>
+
+<ul>
+
+<% project.members.forEach(member => { %>
+
+<li>
+
+<%= member %>
+
+</li>
+
+<% }) %>
+
+</ul>
+
+<br>
+
+<a href="/projects">
+
+Back to Projects
+
+</a>
+
+</body>
+
+</html>

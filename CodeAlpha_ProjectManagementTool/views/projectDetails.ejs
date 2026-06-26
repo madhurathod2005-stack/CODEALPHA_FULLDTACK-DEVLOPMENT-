@@ -1,0 +1,130 @@
+<link rel="stylesheet" href="/css/style.css">
+<h2>To Do</h2>
+
+<% tasks.filter(task => task.status === "To Do")
+.forEach(task => { %>
+
+<div
+style="
+border:1px solid black;
+padding:10px;
+margin-bottom:10px;
+">
+
+<h3><%= task.title %></h3>
+<hr>
+
+<h2>Assigned Members</h2>
+
+<% if(project.members && project.members.length > 0){ %>
+
+    <ul>
+
+    <% project.members.forEach(memberId => { %>
+
+        <% const member = users.find(
+            u => u.id === memberId
+        ); %>
+
+        <% if(member){ %>
+
+            <li>
+                <%= member.name %>
+                (<%= member.email %>)
+            </li>
+
+        <% } %>
+
+    <% }) %>
+
+    </ul>
+
+<% } else { %>
+
+    <p>No Members Assigned</p>
+
+<% } %>
+
+<hr>
+
+<a href="/task/status/<%= task.id %>/In%20Progress">
+Move To In Progress
+</a>
+<a href="/project/<%= project.id %>/assign">
+Assign Member
+</a>
+
+<hr>
+</div>
+<a
+href="/project/delete/<%= project.id %>"
+onclick="return confirm('Delete Project?')">
+
+Delete Project
+
+</a>
+
+<hr>
+
+<% }) %>
+
+<hr>
+
+<h2>In Progress</h2>
+
+<% tasks.filter(task => task.status === "In Progress")
+.forEach(task => { %>
+
+<div
+style="
+border:1px solid black;
+padding:10px;
+margin-bottom:10px;
+">
+
+<h3><%= task.title %></h3>
+
+<a href="/task/status/<%= task.id %>/Done">
+Move To Done
+</a>
+
+</div>
+
+<% }) %>
+
+<hr>
+
+<h2>Done</h2>
+
+<% tasks.filter(task => task.status === "Done")
+.forEach(task => { %>
+
+<div
+style="
+border:1px solid black;
+padding:10px;
+margin-bottom:10px;
+">
+
+<h3>
+<a href="/task/<%= task.id %>">
+<%= task.title %>
+</a>
+<p>Status: <%= task.status %></p>
+
+<% if(task.status !== "Completed"){ %>
+
+<a href="/task/complete/<%= task.id %>">
+    Complete Task
+</a>
+
+<% } %>
+
+<hr>
+</h3>
+
+<p>Completed ✅</p>
+
+</div>
+
+<% }) %>

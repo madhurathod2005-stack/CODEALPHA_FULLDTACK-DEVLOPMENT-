@@ -1,0 +1,82 @@
+<div class="mb-3">
+
+<label class="form-label">
+
+Assign To
+
+</label>
+
+<select
+class="form-select"
+name="assignedUser">
+
+<option value="">
+
+Select Member
+
+</option>
+
+<% projects.forEach(project=>{ %>
+
+<% if(project.members){ %>
+
+<% project.members.forEach(member=>{ %>
+
+<option value="<%= member.id %>">
+
+<%= member.name %>
+
+(<%= project.name %>)
+
+</option>
+
+<% }) %>
+
+<% } %>
+
+<% }) %>
+
+</select>
+
+</div>
+<div class="mb-3">
+
+<label class="form-label">
+
+Assign To
+
+</label>
+
+<select
+class="form-select"
+name="assignedUser">
+
+<option value="">
+
+Select Member
+
+</option>
+
+<% projects.forEach(project=>{ %>
+
+<% if(project.members){ %>
+
+<% project.members.forEach(member=>{ %>
+
+<option value="<%= member.id %>">
+
+<%= member.name %>
+
+(<%= project.name %>)
+
+</option>
+
+<% }) %>
+
+<% } %>
+
+<% }) %>
+
+</select>
+
+</div>

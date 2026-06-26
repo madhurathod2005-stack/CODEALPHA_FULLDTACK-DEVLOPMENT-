@@ -1,0 +1,45 @@
+<%- include("partials/header") %>
+
+<div class="container mt-4">
+
+<h2>Notifications</h2>
+
+<hr>
+
+<% if(notifications.length === 0){ %>
+
+<div class="alert alert-info">
+
+No notifications.
+
+</div>
+
+<% } %>
+
+<% notifications.forEach(notification => { %>
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+<p>
+
+<%= notification.message %>
+
+</p>
+
+<small class="text-muted">
+
+<%= notification.time %>
+
+</small>
+
+</div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+<%- include("partials/footer") %>

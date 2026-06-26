@@ -1,0 +1,41 @@
+<%- include("partials/header") %>
+
+<div class="container mt-4">
+
+<h2>Activity Log</h2>
+
+<hr>
+
+<% activities.forEach(activity => { %>
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+<h5>
+
+<%= activity.user %>
+
+</h5>
+
+<p>
+
+<%= activity.action %>
+
+</p>
+
+<small>
+
+<%= activity.time %>
+
+</small>
+
+</div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+<%- include("partials/footer") %>

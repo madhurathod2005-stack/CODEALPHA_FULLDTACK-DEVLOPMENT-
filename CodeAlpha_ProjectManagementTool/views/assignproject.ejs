@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="/css/style.css">
+<h1>Assign Member</h1>
+
+<h3><%= project.name %></h3>
+
+<form action="/project/<%= project.id %>/assign" method="POST">
+
+    <select name="userId">
+
+        <% users.forEach(user => { %>
+
+            <option value="<%= user.id %>">
+                <%= user.name %>
+            </option>
+
+        <% }) %>
+
+    </select>
+
+    <button type="submit">
+        Assign User
+    </button>
+
+</form>
+
+<br>
+
+<a href="/project/<%= project.id %>">
+Back
+</a>

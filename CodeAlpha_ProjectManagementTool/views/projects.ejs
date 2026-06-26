@@ -1,0 +1,214 @@
+<link rel="stylesheet" href="/css/style.css">
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Projects</title>
+</head>
+
+<body>
+
+<h1>My Projects</h1>
+
+<a href="/dashboard">Dashboard</a>
+|
+<a href="/projects/create">Create Project</a>
+|
+<a href="/logout">Logout</a>
+
+<hr>
+
+<% if(projects.length === 0){ %>
+
+    <p>No projects found.</p>
+
+<% } else { %>
+
+    <% projects.forEach(project => { %>
+
+        <div style="border:1px solid black;padding:10px;margin:10px;">
+
+            <h3>
+<a href="/project/<%= project.id %>">
+<%= project.title %>
+</a>
+</h3>
+
+            <p><%= project.description %></p>
+
+            <small>
+                Created:
+                <%= project.createdAt %>
+            </small>
+
+        </div>
+
+    <% }) %>
+
+<% } %>
+<p>
+
+Members:
+<%= project.members.length %>
+
+</p>
+
+<a href="/project/members/<%= project.id %>">
+
+Manage Members
+
+</a>
+
+<hr>
+<h4>Members</h4>
+
+<% if(project.members && project.members.length > 0){ %>
+
+<ul>
+
+<% project.members.forEach(member => { %>
+
+<li><%= member %></li>
+
+<% }) %>
+
+</ul>
+
+<% } else { %>
+
+<p>No members assigned</p>
+
+<% } %>
+<%- include("partials/navbar") %>
+<td>
+
+<a
+href="/project/edit/<%= project.id %>"
+class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a
+href="/project/delete/<%= project.id %>"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Delete this project?')">
+
+Delete
+
+</a>
+<form
+method="GET"
+action="/projects"
+class="row mb-4">
+
+<div class="col-md-10">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="Search project..."
+value="<%= search %>">
+
+</div>
+
+<div class="col-md-2">
+
+<button
+class="btn btn-primary w-100">
+<a
+href="/projects/export"
+class="btn btn-success mb-3">
+
+Export CSV
+
+</a>
+Search
+<nav>
+
+<ul class="pagination justify-content-center">
+
+<% for(let i=1;i<=totalPages;i++){ %>
+
+<li class="page-item <%= page===i ? 'active' : '' %>">
+
+<a
+class="page-link"
+href="/projects?page=<%= i %>&search=<%= search %>&sort=<%= sort %>"
+<%= i %>
+
+</a>
+
+</li>
+
+<% } %>
+
+</ul>
+
+</nav>
+<div class="row mb-3">
+
+<div class="col-md-4">
+
+<select
+name="sort"
+class="form-select"
+onchange="this.form.submit()">
+
+<option value="">Sort By</option>
+
+<option
+value="az"
+<%= sort==="az" ? "selected" : "" %>>
+
+Name A-Z
+
+</option>
+
+<option
+value="za"
+<%= sort==="za" ? "selected" : "" %>>
+
+Name Z-A
+
+</option>
+
+<option
+value="new"
+<%= sort==="new" ? "selected" : "" %>>
+
+Newest First
+
+</option>
+
+<option
+value="old"
+<%= sort==="old" ? "selected" : "" %>>
+
+Oldest First
+
+</option>
+
+</select>
+
+</div>
+
+</div>
+<a
+href="/projects/<%= project.id %>/members"
+class="btn btn-info btn-sm">
+
+Members
+
+</a>
+</button>
+
+</div>
+
+</form>
+
+</td>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<%- include("partials/navbar") %>
+
+<div
+style="
+text-align:center;
+padding:40px;
+"
+>
+
+<img
+src="<%= product.image %>"
+width="300"
+>
+
+<h1>
+<%= product.name %>
+</h1>
+
+<h2>
+₹<%= product.price %>
+</h2>
+
+<p>
+<%= product.description %>
+</p>
+
+<form
+action="/cart/<%= product.id %>"
+method="POST"
+>
+
+<button>
+Add To Cart
+</button>
+
+</form>
+
+</div>
+
+<%- include("partials/footer") %>

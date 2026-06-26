@@ -1,0 +1,428 @@
+<link rel="stylesheet" href="/css/style.css">
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Task Details</title>
+</head>
+<th>Assigned To</th>
+<td>
+
+<%= task.assignedTo
+? task.assignedTo.name
+: "Not Assigned" %>
+
+</td>
+<body>
+
+<form
+method="GET"
+action="/tasks"
+class="row mb-4">
+
+<div class="col-md-10">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="Search task..."
+value="<%= search %>">
+
+</div>
+
+<div class="col-md-2">
+
+<button
+class="btn btn-primary w-100">
+
+Search
+
+</button>
+
+</div>
+
+</form>
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Title</th>
+
+<th>Project ID</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<% tasks.forEach(task => { %>
+
+<tr>
+
+<td>
+
+<%= task.title %>
+
+</td>
+
+<td>
+
+<%= task.projectId %>
+
+</td>
+
+<td>
+
+<% if(task.status==="Pending"){ %>
+
+<span class="badge bg-secondary">
+
+Pending
+
+</span>
+
+<% } %>
+
+<% if(task.status==="In Progress"){ %>
+
+<span class="badge bg-primary">
+
+In Progress
+
+</span>
+
+<% } %>
+
+<% if(task.status==="Completed"){ %>
+
+<span class="badge bg-success">
+
+Completed
+
+</span>
+
+<% } %>
+
+</td>
+
+<td>
+
+<a
+href="/task/status/<%= task.id %>/Pending"
+class="btn btn-secondary btn-sm">
+
+Pending
+
+</a>
+
+<a
+href="/task/status/<%= task.id %>/In Progress"
+class="btn btn-primary btn-sm">
+
+In Progress
+
+</a>
+
+<a
+href="/task/status/<%= task.id %>/Completed"
+class="btn btn-success btn-sm">
+
+Completed
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+<p>
+Status:
+<%= task.status %>
+</p>
+<p>
+
+Priority :
+
+<strong>
+
+<%= task.priority %>
+
+</strong>
+<p>
+
+Due Date :
+
+<strong>
+
+<%= task.dueDate %>
+
+</strong>
+
+</p>
+</p>
+<hr>
+
+<h2>Assign User</h2>
+
+<form
+action="/task/assign/<%= task.id %>"
+method="POST">
+
+<select name="userId">
+
+<% users.forEach(user => { %>
+
+<option value="<%= user.id %>">
+<%= user.name %>
+</option>
+
+<% }) %>
+
+</select>
+
+<hr>
+
+<a href="/task/delete/<%= task.id %>"
+onclick="return confirm('Delete Task?')">
+
+Delete Task
+
+</a>
+<button type="submit">
+Assign
+</button>
+<hr>
+
+<p>
+    <hr>
+
+<h3>Comments</h3>
+
+<% if(task.comments && task.comments.length > 0){ %>
+
+    <% task.comments.forEach(comment => { %>
+
+        <div class="card mb-2">
+
+            <div class="card-body">
+
+                <strong>
+
+                    <%= comment.user %>
+
+                </strong>
+
+                <small class="text-muted">
+
+                    <%= comment.createdAt %>
+
+                </small>
+
+                <br>
+
+                <%= comment.text %>
+
+            </div>
+
+        </div>
+
+    <% }) %>
+
+<% } else { %>
+
+<p>No comments yet.</p>
+
+<% } %>
+<hr>
+
+<h4>Add Comment</h4>
+
+<form method="POST" action="/task/comment/<%= task.id %>">
+
+    <textarea
+
+        name="comment"
+
+        class="form-control"
+
+        rows="4"
+
+        required>
+
+    </textarea>
+
+    <br>
+
+    <button
+
+        class="btn btn-primary">
+
+        Post Comment
+
+    </button>
+
+</form>
+
+Assigned To:
+
+<%
+const assignedUser =
+users.find(
+u => u.id === task.assignedTo
+);
+%>
+
+<%= assignedUser ? assignedUser.name : "Nobody" %>
+
+</p>
+
+</form>
+
+<hr>
+
+<h2>Add Comment</h2>
+
+<form
+action="/task/comment/<%= task.id %>"
+method="POST">
+
+<textarea
+name="comment"
+required>
+</textarea>
+
+<br><br>
+
+<button type="submit">
+Add Comment
+</button>
+
+</form>
+
+<hr>
+
+<h2>Comments</h2>
+
+<% if(task.comments.length === 0){ %>
+
+<p>No Comments Yet</p>
+
+<% } else { %>
+
+    <% task.comments.forEach(comment => { %>
+
+        <div
+        style="
+        border:1px solid gray;
+        padding:10px;
+        margin-bottom:10px;
+        ">
+
+            <strong>
+                <%= comment.user %>
+            </strong>
+
+            <p>
+                <%= comment.text %>
+            </p>
+
+            <small>
+                <%= comment.createdAt %>
+            </small>
+
+        </div>
+
+    <% }) %>
+
+<% } %>
+
+<br>
+
+<a href="/projects">
+Back To Projects
+</a>
+<form action="/tasks/add/<%= projectId %>" method="POST">
+
+<input
+type="text"
+name="title"
+required>
+
+<textarea
+name="description"></textarea>
+<br><br>
+
+<label>Priority</label>
+
+<select name="priority">
+    <label>Due Date</label>
+
+<input
+type="date"
+name="dueDate"
+required>
+
+<br><br>
+
+
+<option value="Low">
+Low
+</option>
+
+<option value="Medium">
+Medium
+</option>
+
+<option value="High">
+High
+</option>
+<nav>
+
+<ul class="pagination justify-content-center">
+
+<% for(let i=1;i<=totalPages;i++){ %>
+
+<li class="page-item <%= page===i ? 'active' : '' %>">
+
+<a
+class="page-link"
+href="/tasks?page=<%= i %>&search=<%= search %>">
+
+<%= i %>
+
+</a>
+
+</li>
+
+<% } %>
+
+</ul>
+
+</nav>
+<a
+href="/tasks/export"
+class="btn btn-success mb-3">
+
+Export Tasks CSV
+
+</a>
+</select>
+
+<br><br>
+<%- include("partials/navbar") %>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<%- include("partials/header") %>
+
+<h2 class="mb-4">
+
+Welcome,
+
+<%= user.name %>
+
+</h2>
+
+<div class="row">
+    <div class="card shadow mt-4">
+
+    <div class="card-header">
+
+        <h4>Task Statistics</h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <canvas id="taskChart"></canvas>
+
+    </div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="card text-bg-primary mb-3">
+
+<div class="card-body">
+
+<h5>Total Projects</h5>
+
+<h2><%= totalProjects %></h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-bg-success mb-3">
+
+<div class="card-body">
+
+<h5>Total Tasks</h5>
+
+<h2><%= totalTasks %></h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-bg-warning mb-3">
+
+<div class="card-body">
+
+<h5>Pending</h5>
+
+<h2><%= pendingTasks %></h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-bg-info mb-3">
+
+<div class="card-body">
+
+<h5>Completed</h5>
+
+<h2><%= completedTasks %></h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<a href="/projects" class="btn btn-dark">
+
+Manage Projects
+
+</a>
+router.get("/dashboard", (req, res) => {
+
+    if (!req.session.user) {
+        return res.redirect("/login");
+    }
+
+    let projects = [];
+    let tasks = [];
+
+    try {
+
+        projects = JSON.parse(
+            fs.readFileSync("./data/projects.json", "utf8")
+        );
+
+    } catch {
+
+        projects = [];
+
+    }
+
+    try {
+
+        tasks = JSON.parse(
+            fs.readFileSync("./data/tasks.json", "utf8")
+        );
+
+    } catch {
+
+        tasks = [];
+
+    }
+
+    const totalProjects = projects.length;
+
+    const totalTasks = tasks.length;
+
+    const completedTasks = tasks.filter(
+        task => task.status === "Completed"
+    ).length;
+
+    const pendingTasks = tasks.filter(
+        task => task.status === "Pending"
+    ).length;
+
+    const inProgressTasks = tasks.filter(
+        task => task.status === "In Progress"
+    ).length;
+
+    res.render("dashboard", {
+
+        user: req.session.user,
+
+        totalProjects,
+
+        totalTasks,
+
+        completedTasks,
+
+        pendingTasks,
+
+        inProgressTasks
+
+    });
+
+});
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<%- include("partials/navbar") %>
