@@ -1,0 +1,83 @@
+<%- include("partials/navbar") %>
+
+<h1 style="text-align:center;">
+Shopping Cart
+</h1>
+
+<% if(cart.length===0){ %>
+
+<h2 style="text-align:center;">
+Your cart is empty.
+</h2>
+
+<% } %>
+
+<div class="products">
+
+<% cart.forEach(item=>{ %>
+
+<div class="card">
+
+<img
+src="<%= item.product.image %>"
+width="250"
+>
+
+<h2>
+<%= item.product.name %>
+</h2>
+
+<h3>
+₹<%= item.product.price %>
+</h3>
+
+<p>
+Quantity:
+<%= item.quantity %>
+</p>
+
+<form
+action="/cart/increase/<%= item.product.id %>"
+method="POST"
+style="display:inline;"
+>
+<button>+</button>
+</form>
+
+<form
+action="/cart/decrease/<%= item.product.id %>"
+method="POST"
+style="display:inline;"
+>
+<button>-</button>
+</form>
+
+<br><br>
+
+<form
+action="/cart/remove/<%= item.product.id %>"
+method="POST"
+>
+<button>
+Remove
+</button>
+</form>
+
+</div>
+
+<% }) %>
+
+</div>
+
+<div style="
+text-align:center;
+margin-top:40px;
+">
+
+<h2>
+Total: ₹<%= total %>
+</h2>
+
+</div>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,212 @@
+<%- include("partials/header") %>
+
+<div class="container mt-4">
+
+<h2 class="mb-4">
+
+Project Board
+
+</h2>
+
+<div class="row">
+
+<!-- TO DO -->
+
+<div class="col-md-4">
+
+<div class="card">
+
+<div class="card-header bg-danger text-white">
+
+To Do
+
+</div>
+
+<div class="card-body">
+
+<% todo.forEach(task=>{ %>
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+<h5>
+
+<%= task.title %>
+
+</h5>
+
+<p>
+
+Status:
+<%= task.status %>
+
+</p>
+
+<% if(task.assignedTo){ %>
+
+<p>
+
+Assigned:
+
+<%= task.assignedTo.name || task.assignedTo %>
+
+</p>
+
+<% } %>
+
+<a
+href="/task/<%= task.id %>"
+class="btn btn-primary btn-sm">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- IN PROGRESS -->
+
+<div class="col-md-4">
+
+<div class="card">
+
+<div class="card-header bg-warning">
+
+In Progress
+
+</div>
+
+<div class="card-body">
+
+<% progress.forEach(task=>{ %>
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+<h5>
+
+<%= task.title %>
+
+</h5>
+
+<p>
+
+Status:
+<%= task.status %>
+
+</p>
+
+<% if(task.assignedTo){ %>
+
+<p>
+
+Assigned:
+
+<%= task.assignedTo.name || task.assignedTo %>
+
+</p>
+
+<% } %>
+
+<a
+href="/task/<%= task.id %>"
+class="btn btn-primary btn-sm">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- COMPLETED -->
+
+<div class="col-md-4">
+
+<div class="card">
+
+<div class="card-header bg-success text-white">
+
+Completed
+
+</div>
+
+<div class="card-body">
+
+<% completed.forEach(task=>{ %>
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+<h5>
+
+<%= task.title %>
+
+</h5>
+
+<p>
+
+Status:
+<%= task.status %>
+
+</p>
+
+<% if(task.assignedTo){ %>
+
+<p>
+
+Assigned:
+
+<%= task.assignedTo.name || task.assignedTo %>
+
+</p>
+
+<% } %>
+
+<a
+href="/task/<%= task.id %>"
+class="btn btn-primary btn-sm">
+
+Open
+
+</a>
+
+</div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<%- include("partials/footer") %>

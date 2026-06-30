@@ -1,0 +1,53 @@
+<%- include("partials/navbar") %>
+
+<h1>Products</h1>
+
+<% if(products.length === 0){ %>
+
+<h2 style="text-align:center;">
+No products found.
+</h2>
+
+<% } %>
+
+<div class="products">
+
+  <% products.forEach(product=>{ %>
+
+  <div class="card">
+
+    <img
+      src="<%= product.image %>"
+      width="250"
+    >
+
+    <h2>
+<a
+href="/products/<%= product.id %>"
+>
+<%= product.name %>
+</a>
+</h2>
+
+    <p>
+      <%= product.description %>
+    </p>
+
+    <h3>
+      ₹<%= product.price %>
+    </h3>
+
+    <form
+      action="/cart/add/<%= product.id %>"
+      method="POST"
+    >
+      <button>
+        Add To Cart
+      </button>
+    </form>
+
+  </div>
+
+  <% }) %>
+
+</div>

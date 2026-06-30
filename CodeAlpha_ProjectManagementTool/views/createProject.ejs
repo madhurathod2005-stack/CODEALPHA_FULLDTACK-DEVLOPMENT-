@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="/css/style.css">
+<h1>Create Task</h1>
+
+<form action="/project/<%= project.id %>/task/create" method="POST">
+
+    <input
+        type="text"
+        name="title"
+        placeholder="Task Title"
+        required
+    >
+
+    <br><br>
+
+    <select name="assignedTo">
+
+        <% users.forEach(user => { %>
+
+            <option value="<%= user.id %>">
+                <%= user.name %>
+            </option>
+
+        <% }) %>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Create Task
+    </button>
+
+</form>

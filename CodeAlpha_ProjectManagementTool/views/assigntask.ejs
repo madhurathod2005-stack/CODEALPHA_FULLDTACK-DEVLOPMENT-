@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Assign Task</title>
+</head>
+
+<body>
+
+<h1>Assign Task</h1>
+
+<h2><%= task.title %></h2>
+
+<form action="/task/assign/<%= task.id %>" method="POST">
+
+    <select name="assignedTo">
+
+        <% users.forEach(user => { %>
+
+            <option value="<%= user.name %>">
+
+                <%= user.name %>
+
+            </option>
+
+        <% }) %>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+
+        Assign Task
+
+    </button>
+
+</form>
+
+<br>
+
+<a href="/tasks">
+
+Back
+
+</a>
+
+<p>
+
+<b>Assigned To:</b>
+
+<%= task.assignedTo || "Not Assigned" %>
+
+</p>
+
+<a href="/task/assign/<%= task.id %>">
+
+Assign Member
+
+</a>
+
+<hr>
+</body>
+
+</html>
